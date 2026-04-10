@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NexGen Predict | Decision Tree Elite</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <div class="cosmic-bg"></div>
+    <div class="blob blob-1"></div>
+    <div class="blob blob-2"></div>
+
+    <div class="card">
+        <div style="display: flex; justify-content: center; margin-bottom: 2rem;">
+            <div style="width: 64px; height: 64px; background: rgba(99, 102, 241, 0.1); border-radius: 20px; display: flex; align-items: center; justify-content: center; border: 1px solid rgba(99, 102, 241, 0.2);">
+                <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#6366f1" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                    <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline>
+                </svg>
+            </div>
+        </div>
+
+        <h1>NexGen Predict</h1>
+        <p class="subtitle">PREMIUM DECISION TREE ANALYSIS</p>
+        
+        <form action="/predict" method="post">
+            <div class="input-container">
+                <label>Study Commitment</label>
+                <input type="number" step="any" name="study" placeholder="Weekly Hours" required>
+            </div>
+            
+            <div class="input-container">
+                <label>Attendance Vitality</label>
+                <input type="number" step="any" name="attendance" placeholder="Percentage (%)" required>
+            </div>
+            
+            <div class="input-container">
+                <label>Assignment Velocity</label>
+                <input type="number" step="any" name="assignments" placeholder="Total Completed" required>
+            </div>
+            
+            <div class="input-container">
+                <label>Internal Proficiency</label>
+                <input type="number" step="any" name="internal" placeholder="Current Score" required>
+            </div>
+            
+            <button type="submit" class="btn-predict">Run Intelligence Algorithm</button>
+        </form>
+        
+        {% if prediction_text %}
+        <div class="result-status {{ result_class }}-theme">
+            <div class="result-text">{{ prediction_text }}</div>
+            <div style="font-size: 0.8rem; opacity: 0.8; font-weight: 500;">Proprietary Tree Model Verified</div>
+        </div>
+        {% endif %}
+
+        <div class="footer">
+            Precision AI Engine • v2.0 Elite
+        </div>
+    </div>
+</body>
+</html>
